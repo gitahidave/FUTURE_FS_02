@@ -200,7 +200,7 @@ export default function App() {
                 className="inline-flex items-center gap-1.5 rounded-xl bg-amber-700 px-3.5 py-2.5 text-sm font-semibold text-white transition hover:bg-amber-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
               >
                 {showCaptureForm ? <X size={16} /> : <span aria-hidden="true">+</span>}
-                <span>{showCaptureForm ? 'Close' : 'New Lead'}</span>
+                <span>{showCaptureForm ? 'Close' : 'NEW LEAD'}</span>
               </button>
               <button
                 type="button"
