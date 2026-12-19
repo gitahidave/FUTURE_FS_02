@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { LoaderCircle, LockKeyhole } from 'lucide-react';
 
 export default function AdminGate({
   apiBaseUrl = import.meta.env.VITE_API_URL || '',
@@ -49,22 +50,28 @@ export default function AdminGate({
   }
 
   return (
-    <div className="flex min-h-[60vh] items-center justify-center px-4 py-12">
+    <div className="flex min-h-[65vh] items-center justify-center px-4 py-12">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md space-y-5 rounded-2xl border border-neutral-800 bg-neutral-950 p-7 text-neutral-100 shadow-2xl"
+        className="w-full max-w-md space-y-6 rounded-2xl border border-neutral-200 bg-white p-6 text-neutral-900 shadow-sm sm:p-8"
       >
-        <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-amber-200">
-            ADMIN ACCESS
+        <div className="flex size-11 items-center justify-center rounded-xl border border-amber-200 bg-amber-50 text-amber-800">
+          <LockKeyhole size={19} />
+        </div>
+        <div className="space-y-1.5">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-800">
+            Secure workspace
+          </p>
+          <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">
+            Welcome back
           </h1>
-          <p className="text-sm text-neutral-400">
+          <p className="text-sm leading-6 text-neutral-600">
             Enter the admin secret configured on the server to open the CRM.
           </p>
         </div>
 
         <label className="block space-y-1.5 text-sm">
-          <span className="text-xs font-semibold uppercase tracking-wider text-neutral-300">
+          <span className="text-xs font-medium text-neutral-700">
             Admin Secret
           </span>
           <input
@@ -78,14 +85,14 @@ export default function AdminGate({
               if (error) setError('');
             }}
             placeholder="••••••••"
-            className="w-full rounded-lg border border-amber-200/90 bg-amber-100 px-3.5 py-2.5 text-neutral-950 placeholder-neutral-500 focus:border-amber-400 focus:outline-none"
+            className="w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-3 text-sm text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-amber-600 focus:ring-2 focus:ring-amber-600/15"
           />
         </label>
 
         {error && (
           <p
             role="alert"
-            className="rounded-lg border border-red-900/70 bg-red-950/60 px-3 py-2 text-sm text-red-300"
+            className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800"
           >
             {error}
           </p>
@@ -94,9 +101,10 @@ export default function AdminGate({
         <button
           type="submit"
           disabled={verifying}
-          className="w-full rounded-lg bg-amber-300 px-4 py-2.5 text-sm font-semibold text-neutral-950 transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-amber-800 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {verifying ? 'Verifying...' : 'Sign in'}
+          {verifying && <LoaderCircle size={16} className="animate-spin" />}
+          {verifying ? 'Verifying access...' : 'Sign in to CRM'}
         </button>
       </form>
     </div>

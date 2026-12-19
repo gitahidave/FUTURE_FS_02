@@ -1,5 +1,6 @@
 // Public Intake Form Component
 import { useState } from 'react';
+import { LoaderCircle, UserPlus } from 'lucide-react';
 
 const LEAD_SOURCES = [
   'Portfolio Form',
@@ -79,25 +80,27 @@ export default function LeadForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className={`rounded-2xl border border-neutral-800 bg-neutral-950 text-neutral-100 ${
+      className={`rounded-2xl border border-neutral-200 bg-white text-neutral-900 shadow-xs ${
         compact ? 'p-4 space-y-3' : 'p-6 space-y-4'
       }`}
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold tracking-tight text-amber-200">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-amber-800">
+            Add to pipeline
+          </p>
+          <h2 className="mt-1 text-lg font-semibold tracking-tight text-neutral-900">
             Capture Client Lead
           </h2>
-          <p className="text-xs text-neutral-400">
-            Submits directly to <code className="text-neutral-300">POST /api/leads</code> with status{' '}
-            <span className="text-amber-300">new</span>.
+          <p className="mt-1 text-xs text-neutral-600">
+            Capture a new inquiry and keep every next step in one place.
           </p>
         </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block space-y-1.5 text-sm">
-          <span className="text-neutral-300">Full Name *</span>
+          <span className="text-neutral-700">Full Name *</span>
           <input
             type="text"
             name="name"
@@ -105,12 +108,12 @@ export default function LeadForm({
             value={form.name}
             onChange={handleChange}
             placeholder="Jane Mwangi"
-            className="w-full rounded-lg border border-neutral-800 bg-neutral-900 px-3 py-2 text-neutral-100 placeholder-neutral-500 focus:border-amber-400 focus:outline-none"
+            className="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-sm text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-amber-600 focus:ring-2 focus:ring-amber-600/15"
           />
         </label>
 
         <label className="block space-y-1.5 text-sm">
-          <span className="text-neutral-300">Email Address *</span>
+          <span className="text-neutral-700">Email Address *</span>
           <input
             type="email"
             name="email"
@@ -118,18 +121,18 @@ export default function LeadForm({
             value={form.email}
             onChange={handleChange}
             placeholder="jane@example.com"
-            className="w-full rounded-lg border border-neutral-800 bg-neutral-900 px-3 py-2 text-neutral-100 placeholder-neutral-500 focus:border-amber-400 focus:outline-none"
+            className="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-sm text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-amber-600 focus:ring-2 focus:ring-amber-600/15"
           />
         </label>
       </div>
 
       <label className="block space-y-1.5 text-sm">
-        <span className="text-neutral-300">Lead Source</span>
+        <span className="text-neutral-700">Lead Source</span>
         <select
           name="source"
           value={form.source}
           onChange={handleChange}
-          className="w-full rounded-lg border border-neutral-800 bg-neutral-900 px-3 py-2 text-neutral-100 focus:border-amber-400 focus:outline-none"
+          className="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-sm text-neutral-900 outline-none transition focus:border-amber-600 focus:ring-2 focus:ring-amber-600/15"
         >
           {LEAD_SOURCES.map((source) => (
             <option key={source} value={source}>
@@ -140,25 +143,25 @@ export default function LeadForm({
       </label>
 
       <label className="block space-y-1.5 text-sm">
-        <span className="text-neutral-300">Inquiry / Project Notes</span>
+        <span className="text-neutral-700">Inquiry / Project Notes</span>
         <textarea
           name="message"
           rows={compact ? 2 : 4}
           value={form.message}
           onChange={handleChange}
           placeholder="Scope, timeline, budget, or referral context..."
-          className="w-full rounded-lg border border-neutral-800 bg-neutral-900 px-3 py-2 text-neutral-100 placeholder-neutral-500 focus:border-amber-400 focus:outline-none"
+          className="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-sm text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-amber-600 focus:ring-2 focus:ring-amber-600/15"
         />
       </label>
 
       {error && (
-        <p role="alert" className="rounded-lg border border-red-900/70 bg-red-950/60 px-3 py-2 text-sm text-red-300">
+        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
           {error}
         </p>
       )}
 
       {success && (
-        <p role="status" className="rounded-lg border border-emerald-900/70 bg-emerald-950/60 px-3 py-2 text-sm text-emerald-300">
+        <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
           {success}
         </p>
       )}
@@ -166,9 +169,19 @@ export default function LeadForm({
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex w-full items-center justify-center rounded-lg bg-amber-300 px-4 py-2.5 text-sm font-semibold text-neutral-950 transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-amber-800 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
-        {submitting ? 'Saving Lead...' : 'Add Lead'}
+        {submitting ? (
+          <>
+            <LoaderCircle size={16} className="animate-spin" />
+            Saving lead...
+          </>
+        ) : (
+          <>
+            <UserPlus size={16} />
+            Add lead
+          </>
+        )}
       </button>
     </form>
   );
